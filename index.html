@@ -349,7 +349,17 @@ footer .logo { font-size: 34px; }
 .demo-brilho { position: absolute; left: 50%; top: 48%; width: min(620px, 120vw); aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(227, 36, 27, .22), transparent 62%); pointer-events: none; }
 .demo-grid { position: relative; display: grid; gap: 26px; justify-items: center; }
 .demo-txt { text-align: center; max-width: 520px; }
-.demo-aparelho { width: 100%; display: flex; justify-content: center; }
+.demo-palco { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 34px; }
+.demo-palco [hidden] { display: none; }
+.demo-celular { width: 100%; display: flex; justify-content: center; }
+.monitor { margin: 0; width: 100%; max-width: 700px; }
+.mon-corpo { position: relative; padding: 12px 12px 28px; border-radius: 16px; background: linear-gradient(160deg, #34343a, #0d0d0f 55%, #25252a); box-shadow: 0 0 0 1.5px #4a4a52, 0 0 0 4px #0a0a0b, 0 40px 80px rgba(0, 0, 0, .7), 0 0 70px rgba(227, 36, 27, .2); }
+.mon-corpo::after { content: ""; position: absolute; bottom: 10px; left: 50%; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: #3d3d45; box-shadow: 0 0 6px rgba(227, 36, 27, .6); }
+.tela.tela--mon { --ar: 16 / 9; border-radius: 6px; }
+.mon-pescoco { width: 15%; height: clamp(26px, 6vw, 56px); margin: 0 auto; background: linear-gradient(90deg, #17171a, #44444b 50%, #17171a); clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%); }
+.mon-base { width: 36%; height: 11px; margin: 0 auto; border-radius: 6px 6px 12px 12px; background: linear-gradient(#52525a, #18181b); box-shadow: 0 16px 26px rgba(0, 0, 0, .6); }
+.demo-catalogo { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+.demo-capa .demo-catalogo img { position: static; width: 100%; height: 100%; object-fit: cover; filter: brightness(.5) saturate(1.1); }
 .celular { --w: min(100%, 290px); position: relative; width: var(--w); padding: 30px 11px 32px; border-radius: 46px; background: linear-gradient(150deg, #34343a, #0d0d0f 55%, #25252a); box-shadow: 0 0 0 1.5px #4a4a52, 0 0 0 5px #0a0a0b, 0 40px 90px rgba(0, 0, 0, .75), 0 0 70px rgba(227, 36, 27, .2); }
 .celular::before { content: ""; position: absolute; top: 11px; left: 50%; width: 72px; height: 7px; margin-left: -36px; border-radius: 4px; background: #050506; box-shadow: inset 0 0 0 1px #2a2a30; }
 .celular::after { content: ""; position: absolute; bottom: 10px; left: 50%; width: 88px; height: 4px; margin-left: -44px; border-radius: 3px; background: rgba(255, 255, 255, .22); }
@@ -372,13 +382,21 @@ footer .logo { font-size: 34px; }
 @media (min-width: 900px) {
   .planos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .resumo { margin-top: 34px; }
-  .demo-grid { grid-template-columns: minmax(0, 1fr) 320px; grid-template-areas: "txt aparelho" "txt cta"; gap: 28px 8vw; align-items: center; justify-items: stretch; max-width: 980px; }
+  .demo-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); grid-template-areas: "txt palco" "txt cta"; gap: 28px 5vw; align-items: center; justify-items: stretch; max-width: 1120px; }
   .demo-txt { grid-area: txt; text-align: left; max-width: none; }
   .demo-txt .titulo { text-align: left; font-size: clamp(2.4rem, 4.2vw, 3.4rem); }
   .demo-txt .sub { text-align: left; margin-left: 0; font-size: 1.15rem; }
-  .demo-aparelho { grid-area: aparelho; }
+  .demo-palco { grid-area: palco; }
+  .demo[data-n="2"] .demo-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "txt" "palco" "cta"; justify-items: center; gap: 34px; }
+  .demo[data-n="2"] .demo-txt { text-align: center; max-width: 640px; }
+  .demo[data-n="2"] .demo-txt .titulo, .demo[data-n="2"] .demo-txt .sub { text-align: center; margin-left: auto; margin-right: auto; }
+  .demo-palco[data-n="2"] { flex-direction: row; align-items: flex-end; justify-content: center; gap: clamp(28px, 4vw, 60px); }
+  .demo-palco[data-n="2"] .monitor { flex: 1 1 auto; max-width: 720px; }
+  .demo-palco[data-n="2"] .demo-celular { flex: none; width: auto; }
+  .demo-palco[data-n="2"] .celular { --w: 220px; }
   .demo-cta { grid-area: cta; justify-self: center; }
-  .celular { --w: 300px; }
+  .demo-palco[data-n="1"] .celular { --w: 300px; }
+  .demo-palco[data-n="1"] .monitor { max-width: none; }
 }
 
 /* entrada em cena ao rolar */
@@ -470,8 +488,23 @@ src="https://www.facebook.com/tr?id=2636588493451750&ev=PageView&noscript=1"
         <h2 class="titulo" id="demo-t">Veja a Fil&amp;Soc em funcionamento</h2>
         <p class="sub">Veja como escolher um documentário e começar a reprodução.</p>
       </div>
-      <div class="demo-aparelho">
-        <div class="celular">
+      <div class="demo-palco" id="demo-palco" data-n="0">
+        <figure class="monitor" id="demo-monitor" hidden>
+          <div class="mon-corpo">
+            <div class="tela tela--mon" id="demo-tela-mon">
+              <video id="demo-video-mon" preload="none" playsinline webkit-playsinline disablepictureinpicture controlslist="nodownload noremoteplayback" aria-label="Demonstração da Fil&amp;Soc no computador"></video>
+              <button type="button" class="demo-capa" id="demo-play-mon" aria-label="Assistir à demonstração no computador">
+                <span class="demo-catalogo" aria-hidden="true"><img src="capas/cycgDWZPMsE.jpg" alt="" width="300" height="450" loading="lazy"><img src="capas/Yf50AOaGnKI.jpg" alt="" width="300" height="450" loading="lazy"><img src="capas/3X_cbmG92U8.jpg" alt="" width="300" height="450" loading="lazy"><img src="capas/jB3TDIv4POk.jpg" alt="" width="300" height="450" loading="lazy"><img src="capas/woeKxTo7LoM.jpg" alt="" width="300" height="450" loading="lazy"></span>
+                <span class="demo-logo">FIL<i>&amp;</i>SOC</span>
+                <span class="demo-botao"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+                <span class="demo-leg" id="demo-leg-mon">Toque para assistir</span>
+              </button>
+            </div>
+          </div>
+          <div class="mon-pescoco" aria-hidden="true"></div><div class="mon-base" aria-hidden="true"></div>
+        </figure>
+        <div class="demo-celular" id="demo-celular" hidden>
+          <div class="celular">
           <span class="cel-som" aria-hidden="true"></span>
           <div class="tela" id="demo-tela">
             <video id="demo-video" preload="none" playsinline webkit-playsinline disablepictureinpicture controlslist="nodownload noremoteplayback" aria-label="Demonstração da Fil&amp;Soc"></video>
@@ -482,6 +515,7 @@ src="https://www.facebook.com/tr?id=2636588493451750&ev=PageView&noscript=1"
               <span class="demo-leg" id="demo-leg">Toque para assistir</span>
             </button>
           </div>
+        </div>
         </div>
       </div>
       <div class="demo-cta"><a class="btn btn--red" href="#planos" data-cta="demo">Ver os kits</a></div>
@@ -684,6 +718,7 @@ const CONFIG = {
   checkoutBasico: 'https://checkout.wiven.com.br/checkout/cmvtvj0o80mkp01q1cetfv7dw?offer=YDUD7FN',    // Kit Básico, R$ 10,00
   checkoutBonus: 'https://checkout.wiven.com.br/checkout/cmvtvmdih003a01pr4h2wzh5j?offer=MOLKOIZ',     // Bônus avulso, R$ 5,50 (mantido aqui, mas não é mais oferecido no fluxo do Básico)
   checkoutCompleto: 'https://checkout.wiven.com.br/checkout/cmvtuknxy0k3401q1i0smg8le?offer=H1VBS9S',  // Kit Completo, R$ 19,90
+  demoVideoMonitor: 'video/demonstracao-desktop.mp4',   // vídeo gravado no computador (horizontal, 16:9), para a moldura de monitor
   demoVideo: 'video/demonstracao.mp4',   // vídeo da seção "Veja a Fil&Soc em funcionamento" (MP4, H.264). A seção só aparece quando o arquivo existe.
   prazo: '',
   // Avisos de compra no canto da tela. Coloque SÓ compras reais (primeiro nome e cidade),
@@ -745,26 +780,31 @@ const CONFIG = {
   document.addEventListener('click', aoClicar);
   document.addEventListener('auxclick', function (e) { if (e.button === 1) aoClicar(e); });
 
-  // ---- Demonstração em moldura de celular ----
-  var demo = document.getElementById('demo');
+  // ---- Demonstração: moldura de monitor + moldura de celular ----
+  var demo = document.getElementById('demo'), palco = document.getElementById('demo-palco');
   if (demo) {
-    var video = document.getElementById('demo-video'), tela = document.getElementById('demo-tela');
-    var capa = document.getElementById('demo-play'), leg = document.getElementById('demo-leg');
     var preview = /[?&]demo=1(&|$)/.test(location.search);
-    video.setAttribute('src', CONFIG.demoVideo);
-    function mostra() { demo.hidden = false; }
-    if (preview) mostra();
-    else if (window.fetch) fetch(CONFIG.demoVideo, { method: 'HEAD' }).then(function (r) { if (r.ok && /video/.test(r.headers.get('content-type') || '')) mostra(); }).catch(function () {});
-    video.addEventListener('loadedmetadata', function () {      // a tela assume a proporção do vídeo: nada é cortado
-      var r = video.videoWidth / video.videoHeight;
-      if (r > .35 && r < .85) tela.style.setProperty('--ar', video.videoWidth + ' / ' + video.videoHeight);
-    });
-    capa.addEventListener('click', function () {                 // só toca quando o visitante toca no botão
-      capa.hidden = true; video.controls = true;
-      var p = video.play(); if (p && p.catch) p.catch(function () { setTimeout(function () { if (!video.error) { capa.hidden = false; leg.textContent = 'Não foi possível iniciar. Toque para tentar de novo'; } }, 50); });
-    });
-    video.addEventListener('error', function () { capa.hidden = false; video.controls = false; leg.textContent = preview ? 'Arquivo do vídeo ainda não enviado' : 'Não foi possível carregar o vídeo'; });
-    video.addEventListener('ended', function () { video.controls = false; leg.textContent = 'Assistir de novo'; capa.hidden = false; });
+    var conta = function () { palco.dataset.n = demo.dataset.n = palco.querySelectorAll('.monitor:not([hidden]), .demo-celular:not([hidden])').length; };
+    var player = function (suf, src, caixa, rmin, rmax) {
+      var video = document.getElementById('demo-video' + suf), tela = document.getElementById('demo-tela' + suf);
+      var capa = document.getElementById('demo-play' + suf), leg = document.getElementById('demo-leg' + suf), wrap = document.getElementById(caixa);
+      video.setAttribute('src', src);
+      var mostra = function () { wrap.hidden = false; demo.hidden = false; conta(); };
+      if (preview) mostra();
+      else if (window.fetch) fetch(src, { method: 'HEAD' }).then(function (r) { if (r.ok && /video/.test(r.headers.get('content-type') || '')) mostra(); }).catch(function () {});
+      video.addEventListener('loadedmetadata', function () {      // a tela assume a proporção do vídeo: nada é cortado
+        var r = video.videoWidth / video.videoHeight;
+        if (r > rmin && r < rmax) tela.style.setProperty('--ar', video.videoWidth + ' / ' + video.videoHeight);
+      });
+      capa.addEventListener('click', function () {                 // só toca quando o visitante toca no botão
+        capa.hidden = true; video.controls = true;
+        var p = video.play(); if (p && p.catch) p.catch(function () { setTimeout(function () { if (!video.error) { capa.hidden = false; leg.textContent = 'Não foi possível iniciar. Toque para tentar de novo'; } }, 50); });
+      });
+      video.addEventListener('error', function () { capa.hidden = false; video.controls = false; leg.textContent = preview ? 'Arquivo do vídeo ainda não enviado' : 'Não foi possível carregar o vídeo'; });
+      video.addEventListener('ended', function () { video.controls = false; leg.textContent = 'Assistir de novo'; capa.hidden = false; });
+    };
+    player('-mon', CONFIG.demoVideoMonitor, 'demo-monitor', 1.2, 2.5);   // computador (horizontal)
+    player('', CONFIG.demoVideo, 'demo-celular', .35, .85);               // celular (vertical)
   }
 
   var fim = CONFIG.prazo ? new Date(CONFIG.prazo).getTime() : NaN;

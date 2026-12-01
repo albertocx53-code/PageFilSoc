@@ -4,12 +4,14 @@ PUBLICAR
 - Suba a pasta inteira na Vercel, no lugar da atual (index.html, capas, imagens, video).
 - original.html é a versão anterior, intacta, para comparação. Ela abre em /original.html.
 
-VÍDEO DE DEMONSTRAÇÃO
-- Salve o arquivo como video/demonstracao.mp4 (MP4, vídeo H.264, áudio AAC, "faststart").
-- A seção "Veja a Fil&Soc em funcionamento" só aparece no site quando esse arquivo existe.
-- Para ver a seção antes do vídeo chegar: abra index.html?demo=1 (o player mostra a capa; ao tocar, avisa que o arquivo falta).
-- A tela da moldura assume a proporção do vídeo (vertical, entre 9:21 e 5:6). Nada é cortado.
-- A capa usa capas/cycgDWZPMsE.jpg. Para usar um quadro do vídeo, troque o src da <img> dentro de .demo-capa.
+VÍDEOS DE DEMONSTRAÇÃO (moldura de monitor + moldura de celular)
+- Monitor (gravação do computador, horizontal 16:9): video/demonstracao-desktop.mp4
+- Celular (gravação do celular, vertical): video/demonstracao.mp4
+- Formato: MP4, vídeo H.264, áudio AAC, "faststart".
+- Cada moldura só aparece quando o arquivo dela existe. Com os dois, aparecem lado a lado (no celular, uma embaixo da outra). Com um só, aparece só ele.
+- Para ver as molduras antes dos vídeos chegarem: abra index.html?demo=1.
+- A tela assume a proporção do vídeo, então nada é cortado.
+- Para trocar os nomes dos arquivos, edite demoVideo e demoVideoMonitor no CONFIG, no fim do index.html.
 
 EVENTOS (Meta Pixel + dataLayer)
 - clique_planos / CliquePlanos: clique nos botões que levam à seção de kits (origem: hero, dores, demo, final).
